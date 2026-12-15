@@ -1,8 +1,12 @@
 # yairsite
 
-Assets and data for the new yairsarig.com.
+The new yairsarig.com: a static, minimal portfolio site built from an archive of the old site.
 
-- `images/<page>/` holds every image and mockup from the current site, at original resolution where WordPress keeps it.
-- `data/images.json` is the image database. Each record has its file path, source URL, alt text, the pages it appears on, width and height, size, and SHA-1.
-- `data/pages.json` holds each page's URL, title, headings, body text, and the images on it.
-- `scripts/scrape.py` with `.github/workflows/archive.yml` refreshes everything. Run **Actions → Archive images → Run workflow**.
+- `index.html`, `work/<project>.html`, `style.css` hold the site. `scripts/build.py` generates them.
+- `images/<project>/` holds all 182 original images and mockups from yairsarig.com, at full size.
+- `web/<project>/` holds web-sized copies (max 1800 px) that the site uses.
+- `data/images.json` is the image database. Each record has its project, position, original file, web copy, source URL, width, height, size, and SHA-1.
+- `data/projects.json` lists all 41 projects with title, original text, and image list.
+- `scripts/fetch.py` and `.github/workflows/archive.yml` re-download everything. Run **Actions → Archive images → Run workflow**.
+
+Rebuild the pages after editing: `python scripts/build.py`
