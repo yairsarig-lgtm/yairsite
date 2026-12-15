@@ -3,27 +3,35 @@ name: Archive images from yairsarig.com
 on:
   push:
     paths:
-      - "scripts/scrape.py"
+      - "scripts/fetch.py"
+      - "data/projects.json"
       - ".github/workflows/archive.yml"
   workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: archive
+  cancel-in-progress: true
+
 jobs:
   archive:
     runs-on: ubuntu-latest
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install requests beautifulsoup4 pillow
-      - run: python scripts/scrape.py
+      - run: pip install requests pillow
+      - run: timeout 35m python scripts/fetch.py
       - name: Commit results
+        if: always()
         run: |
           git config user.name "yairsite-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add images data
-          git diff --cached --quiet || git commit -m "Archive images and page data from yairsarig.com"
+          git add -A images web data || true
+          git diff --cached --quiet || git commit -m "Archive portfolio images from yairsarig.com"
+          git pull --rebase -X theirs origin main || true
           git push
