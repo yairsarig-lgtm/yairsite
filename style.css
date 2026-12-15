@@ -49,5 +49,5 @@ h1{margin:32px 0 0;font:400 clamp(44px,7.4vw,104px)/1 'Space Grotesk',sans-serif
 .next b{font:400 clamp(36px,5vw,64px) 'Space Grotesk',sans-serif;letter-spacing:-.03em}
 .rise{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
 .rise.in{opacity:1;transform:none}
-@media (max-width:640px){.wrap{padding:0 20px}.hero{padding-top:64px}nav{gap:20px}.spec .d{grid-column:auto}.list a{grid-template-columns:1fr 1fr}.list a span:last-child{display:none}.about p{font-size:24px}}
+@media (max-width:640px){.wrap{padding-left:20px;padding-right:20px}.hero{padding-top:64px}nav{gap:20px}.spec .d{grid-column:auto}.list a{grid-template-columns:1fr 1fr}.list a span:last-child{display:none}.about p{font-size:24px}}
 @media (prefers-reduced-motion:reduce){.rise{opacity:1;transform:none;transition:none}}
